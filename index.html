@@ -1,6 +1,27 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Z9NQMFMWL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6Z9NQMFMWL');
+  document.addEventListener('click', function(event) {
+    try {
+      var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+      if (!link || typeof window.gtag !== 'function') return;
+      var href = link.getAttribute('href') || '';
+      var text = (link.textContent || '').trim().replace(/\s+/g, ' ') || link.getAttribute('aria-label') || '';
+      if (href.indexOf('wa.me') !== -1) {
+        gtag('event', 'click_whatsapp_povus', {link_url: href, link_text: text});
+      } else if (href.indexOf('mailto:contato@povuscomunicacao.com.br') === 0) {
+        gtag('event', 'click_email_povus', {link_url: href, link_text: text});
+      }
+    } catch (e) {}
+  });
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
